@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meme e giochi della serata</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">🗳️ Vota</a><a href="meme.html" aria-current="page">😂 Meme e giochi</a></nav>
+<header style="background:var(--notte)"><h1>Il meme della serata</h1><p>Crea, carica e scopri come si gioca</p></header>
+<main>
+<section><h2>Come si partecipa</h2><ol style="padding-left:20px"><li>Scegli una foto e scrivi le battute.</li><li>Scarica il meme.</li><li>Caricalo su Drive.</li><li>A fine cena si vota il preferito!</li></ol></section>
+<section>
+<h2>Gara del Miglior Memer</h2>
+<h3>1. Crea il tuo meme</h3>
+<label>Foto (galleria o fotocamera)<input type="file" id="foto" accept="image/*"></label>
+<input id="su" placeholder="Testo in alto" aria-label="Testo in alto">
+<input id="giu" placeholder="Testo in basso" aria-label="Testo in basso">
+<input id="nome" placeholder="Il tuo nome (es. Marco)" aria-label="Nome o nickname">
+<input id="titolo" placeholder="Numero o titolo, facoltativo (es. 01_Kebab)" aria-label="Numero o titolo">
+<canvas id="c" width="1080" height="1080" role="img" aria-label="Anteprima del meme"></canvas>
+<button class="btn blu" id="scarica">⬇️ Scarica il tuo Meme (PNG)</button>
+<h3>2. Caricalo nella cartella condivisa</h3>
+<a class="btn oro" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/15YECBhbVwuNmFx2M1C1UJF__KD55l8mj">📤 Carica il tuo Meme su Google Drive</a>
+<h3>3. Galleria e voto</h3>
+<p>Guarda il nome/numero sotto ogni meme nella griglia: a fine cena votiamo il preferito per eleggere il Miglior Memer!</p>
+<button class="btn" id="aggiorna">🔄 Aggiorna Galleria</button>
+<iframe id="galleria" title="Galleria meme" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=15YECBhbVwuNmFx2M1C1UJF__KD55l8mj#grid"></iframe>
+</section>
+<section>
+<h2>I giochi della serata</h2>
+<details><summary>1. Vero o Falso: l’archivio dei ragazzi</summary><p>Leggiamo storie vere e false raccolte dagli amici. 5 secondi per rispondere: paperella/trombetta = Falso, bicchiere alzato = Vero. Chi sbaglia fa uno shot e indossa un accessorio ridicolo!</p></details>
+<details><summary>2. Il CEO in crisi: Green vs Business</summary><p>Sfida tra fratello e sorella! Stesso oggetto assurdo da vendere in 30 secondi, in piedi davanti a 5 giudici (cartoncini SÌ/NO).<br>Parole proibite per Ale: green, sostenibile, efficienza, statistica.<br>Per Emanuela: budget, marketing, fatturato, guadagno, strategia.<br>Chi convince meno beve!</p></details>
+<details><summary>3. Chi è il vero Boss di Famiglia? (feat. Leonardo)</summary><p>Compilate il Form qui sopra e lasciate un indizio segreto: Alessandro ed Emanuela dovranno indovinare chi ha scritto le risposte più cattive (e scoprire dove finisce in mezzo Leonardo)!</p></details>
+<details><summary>4. Il Quiz del Secchione al contrario</summary><p>15 domande assurde sulla compagnia (viaggi, road trip, figuracce e memoria storica) dove una laurea da 110 non serve assolutamente a nulla.</p></details>
+<details><summary>5. Gran Finale e Miglior Memer</summary><p>Proclamazione del vincitore della gara dei meme, discorso finale, trofeo/corona e brindisi (con la scusa “green” per il regalo in consegna)!</p></details>
+</section>
+</main>
+<footer>
+<p>Fatto in modalità Zero Carta per la laurea di Alessandro &amp; Emanuela 🎓</p>
+<a class="autore" href="https://github.com/lucagamer69" target="_blank" rel="noopener"><img src="luca.jpg" alt="Luca">Creato da lucagamer69</a>
+</footer>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+let img=null;
+function riga(testo,alto){
+  if(!testo)return;
+  let s=c.width/9;const max=c.width*.94,f=()=>x.font=`${s}px Impact,'Arial Black',sans-serif`;
+  f();while(x.measureText(testo).width>max&&s>c.width/18){s-=2;f()}
+  const righe=[''];
+  for(const p of testo.split(' ')){const i=righe.length-1,t=(righe[i]+' '+p).trim();
+    if(x.measureText(t).width>max&&righe[i])righe.push(p);else righe[i]=t}
+  x.textAlign='center';x.textBaseline='top';x.lineJoin='round';x.lineWidth=s/6;x.strokeStyle='#000';x.fillStyle='#fff';
+  righe.forEach((r,i)=>{const y=alto?s*.25+i*s*1.1:c.height-s*1.3-(righe.length-1-i)*s*1.1;
+    x.strokeText(r,c.width/2,y,max);x.fillText(r,c.width/2,y,max)})
+}
+function disegna(){
+  x.clearRect(0,0,c.width,c.height);
+  if(img)x.drawImage(img,0,0,c.width,c.height);
+  else{x.fillStyle='#14213d';x.textAlign='center';x.font='48px sans-serif';x.fillText('Scegli una foto',c.width/2,c.height/2)}
+  riga($('su').value.toUpperCase(),true);riga($('giu').value.toUpperCase(),false)
+}
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();
+  i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;img=i;disegna()};
+  i.onerror=()=>alert('Foto non leggibile: prova con un JPG o PNG.');
+  i.src=URL.createObjectURL(f)};
+['su','giu'].forEach(id=>$(id).oninput=disegna);
+$('scarica').onclick=()=>{
+  if(!img)return alert('Prima scegli una foto!');
+  const pulisci=t=>t.trim().replace(/\s+/g,'_').replace(/[^\p{L}\p{N}_-]/gu,'');
+  const nome=['Meme',pulisci($('nome').value)||'Anonimo',pulisci($('titolo').value)].filter(Boolean).join('_')+'.png';
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove()},'image/png')
+};
+$('aggiorna').onclick=()=>{const g=$('galleria'),s=g.src;g.src='about:blank';setTimeout(()=>g.src=s,100)};
+disegna();
+</script>
+</body>
+</html>
