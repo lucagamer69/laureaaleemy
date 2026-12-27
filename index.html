@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laurea di Alessandro &amp; Emanuela</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#14674a;--salvia:#dce8dd;--notte:#14213d;--oro:#e0b23f;--carta:#fbfcfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 'Nunito Sans',system-ui,sans-serif;background:var(--carta);color:var(--notte)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+header{background:linear-gradient(90deg,var(--verde) 50%,var(--notte) 50%);color:#fff;text-align:center;padding:24px 10px}
+h1{font-size:1.8rem;max-width:600px;margin:auto}
+.teste{display:flex;justify-content:center;max-width:600px;margin:20px auto}
+figure{flex:1;min-width:0}
+.testa{background:none;border:0;width:100%;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+figure+figure .testa{animation-delay:-1.1s}
+.testa img{width:92%;aspect-ratio:1;object-fit:contain}
+.testa.salta img{animation:salto .8s}
+figcaption{font-weight:700;font-size:.9rem}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes salto{40%{transform:translateY(-35px) rotate(180deg) scale(1.1)}100%{transform:rotate(360deg)}}
+.coriandolo{position:fixed;pointer-events:none;font-size:22px;z-index:9;transition:transform .9s ease-out,opacity .9s}
+main{max-width:640px;margin:auto;padding:0 16px}
+section{padding-top:36px}
+h2{font-size:1.5rem;margin-bottom:10px}
+h3{font-size:1.15rem;margin:22px 0 8px}
+.btn{display:block;width:100%;text-align:center;font:700 1rem 'Nunito Sans',sans-serif;background:var(--verde);color:#fff;border:0;border-radius:12px;padding:15px;margin:12px 0;text-decoration:none;cursor:pointer}
+.blu{background:var(--notte)}
+.oro{background:var(--oro);color:var(--notte)}
+iframe{width:100%;height:600px;border:2px solid var(--salvia);border-radius:12px;background:#fff}
+input{width:100%;font:inherit;padding:11px;margin:5px 0;border:2px solid var(--salvia);border-radius:10px}
+input:focus,.btn:focus-visible{outline:3px solid var(--oro)}
+canvas{width:100%;height:auto;border-radius:12px;background:var(--salvia);margin-top:8px}
+details{border-bottom:2px solid var(--salvia);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p{padding-top:8px}
+footer{margin-top:40px;background:var(--notte);color:#fff;text-align:center;padding:26px 16px}
+.autore{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--oro);font-size:.8rem}
+.autore img{width:32px;height:32px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.testa{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>L’Azienda di Famiglia: Green vs Business. Zero carta, solo prove!</h1>
+<div class="teste">
+<figure><button class="testa" aria-label="Festeggia Alessandro"><img src="ale.png" alt="Alessandro"></button><figcaption>Alessandro<br>Ing. Gestionale Green</figcaption></figure>
+<figure><button class="testa" aria-label="Festeggia Emanuela"><img src="ema.png" alt="Emanuela"></button><figcaption>Emanuela<br>Economia &amp; Business</figcaption></figure>
+</div>
+<p>Domenica 27 dicembre • Fucina di Vulcano<br>Con la partecipazione non richiesta di Leonardo</p>
+</header>
+<main>
+<section>
+<h2>Sfida: Green vs Business (feat. Leonardo)</h2>
+<p>Vota chi dei due corrisponde meglio a ogni domanda e lascia un indizio finale segreto per farti riconoscere!</p>
+<a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdzjvaf-TZQHs6bQrd8Saifeu7lFRJExdV0tZw7jIAGiKYS6A/viewform">🗳️ Vota ora: Green vs Business</a>
+<iframe title="Modulo di voto" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdzjvaf-TZQHs6bQrd8Saifeu7lFRJExdV0tZw7jIAGiKYS6A/viewform?embedded=true"></iframe>
+</section>
+<section>
+<h2>Gara del Miglior Memer</h2>
+<h3>1. Crea il tuo meme</h3>
+<label>Foto (galleria o fotocamera)<input type="file" id="foto" accept="image/*"></label>
+<input id="su" placeholder="Testo in alto" aria-label="Testo in alto">
+<input id="giu" placeholder="Testo in basso" aria-label="Testo in basso">
+<input id="nome" placeholder="Il tuo nome (es. Marco)" aria-label="Nome o nickname">
+<input id="titolo" placeholder="Numero o titolo, facoltativo (es. 01_Kebab)" aria-label="Numero o titolo">
+<canvas id="c" width="1080" height="1080" role="img" aria-label="Anteprima del meme"></canvas>
+<button class="btn blu" id="scarica">⬇️ Scarica il tuo Meme (PNG)</button>
+<h3>2. Caricalo nella cartella condivisa</h3>
+<a class="btn oro" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/15YECBhbVwuNmFx2M1C1UJF__KD55l8mj">📤 Carica il tuo Meme su Google Drive</a>
+<h3>3. Galleria e voto</h3>
+<p>Guarda il nome/numero sotto ogni meme nella griglia: a fine cena votiamo il preferito per eleggere il Miglior Memer!</p>
+<button class="btn" id="aggiorna">🔄 Aggiorna Galleria</button>
+<iframe id="galleria" title="Galleria meme" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=15YECBhbVwuNmFx2M1C1UJF__KD55l8mj#grid"></iframe>
+</section>
+<section>
+<h2>I giochi della serata</h2>
+<details><summary>1. Vero o Falso: l’archivio dei ragazzi</summary><p>Leggiamo storie vere e false raccolte dagli amici. 5 secondi per rispondere: paperella/trombetta = Falso, bicchiere alzato = Vero. Chi sbaglia fa uno shot e indossa un accessorio ridicolo!</p></details>
+<details><summary>2. Il CEO in crisi: Green vs Business</summary><p>Sfida tra fratello e sorella! Stesso oggetto assurdo da vendere in 30 secondi, in piedi davanti a 5 giudici (cartoncini SÌ/NO).<br>Parole proibite per Ale: green, sostenibile, efficienza, statistica.<br>Per Emanuela: budget, marketing, fatturato, guadagno, strategia.<br>Chi convince meno beve!</p></details>
+<details><summary>3. Chi è il vero Boss di Famiglia? (feat. Leonardo)</summary><p>Compilate il Form qui sopra e lasciate un indizio segreto: Alessandro ed Emanuela dovranno indovinare chi ha scritto le risposte più cattive (e scoprire dove finisce in mezzo Leonardo)!</p></details>
+<details><summary>4. Il Quiz del Secchione al contrario</summary><p>15 domande assurde sulla compagnia (viaggi, road trip, figuracce e memoria storica) dove una laurea da 110 non serve assolutamente a nulla.</p></details>
+<details><summary>5. Gran Finale e Miglior Memer</summary><p>Proclamazione del vincitore della gara dei meme, discorso finale, trofeo/corona e brindisi (con la scusa “green” per il regalo in consegna)!</p></details>
+</section>
+</main>
+<footer>
+<p>Fatto in modalità Zero Carta per la laurea di Alessandro &amp; Emanuela 🎓</p>
+<a class="autore" href="https://github.com/lucagamer69" target="_blank" rel="noopener"><img src="luca.jpg" alt="Luca">Creato da lucagamer69</a>
+</footer>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+let img=null;
+function riga(testo,alto){
+  if(!testo)return;
+  let s=c.width/9;const max=c.width*.94,f=()=>x.font=`${s}px Impact,'Arial Black',sans-serif`;
+  f();while(x.measureText(testo).width>max&&s>c.width/18){s-=2;f()}
+  const righe=[''];
+  for(const p of testo.split(' ')){const i=righe.length-1,t=(righe[i]+' '+p).trim();
+    if(x.measureText(t).width>max&&righe[i])righe.push(p);else righe[i]=t}
+  x.textAlign='center';x.textBaseline='top';x.lineJoin='round';x.lineWidth=s/6;x.strokeStyle='#000';x.fillStyle='#fff';
+  righe.forEach((r,i)=>{const y=alto?s*.25+i*s*1.1:c.height-s*1.3-(righe.length-1-i)*s*1.1;
+    x.strokeText(r,c.width/2,y,max);x.fillText(r,c.width/2,y,max)})
+}
+function disegna(){
+  x.clearRect(0,0,c.width,c.height);
+  if(img)x.drawImage(img,0,0,c.width,c.height);
+  else{x.fillStyle='#14213d';x.textAlign='center';x.font='48px sans-serif';x.fillText('Scegli una foto',c.width/2,c.height/2)}
+  riga($('su').value.toUpperCase(),true);riga($('giu').value.toUpperCase(),false)
+}
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();
+  i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;img=i;disegna()};
+  i.onerror=()=>alert('Foto non leggibile: prova con un JPG o PNG.');
+  i.src=URL.createObjectURL(f)};
+['su','giu'].forEach(id=>$(id).oninput=disegna);
+$('scarica').onclick=()=>{
+  if(!img)return alert('Prima scegli una foto!');
+  const pulisci=t=>t.trim().replace(/\s+/g,'_').replace(/[^\p{L}\p{N}_-]/gu,'');
+  const nome=['Meme',pulisci($('nome').value)||'Anonimo',pulisci($('titolo').value)].filter(Boolean).join('_')+'.png';
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove()},'image/png')
+};
+$('aggiorna').onclick=()=>{const g=$('galleria'),s=g.src;g.src='about:blank';setTimeout(()=>g.src=s,100)};
+document.querySelectorAll('.testa').forEach(t=>t.onclick=e=>{
+  t.classList.remove('salta');void t.offsetWidth;t.classList.add('salta');
+  const r=t.getBoundingClientRect();
+  for(let i=0;i<18;i++){const s=document.createElement('span');s.className='coriandolo';s.textContent=['🎉','🎓','✨','🌿','💰'][i%5];
+    s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${Math.random()*240-120}px,${Math.random()*240-120}px) rotate(${Math.random()*360}deg)`;s.style.opacity=0}));
+    setTimeout(()=>s.remove(),1000)}
+});
+disegna();
+</script>
+</body>
+</html>
